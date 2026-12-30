@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온나무 인도네시아 진출 관계도</title>
+<style>
+:root{
+  --navy:#0F2537; --navy-mid:#17364F; --ink:#1C2733; --muted:#526373; --line:#D6E0E8; --bg:#F5F8FA; --white:#fff;
+  --steel:#1E6B8A; --steel-light:#E8F3F8; --emerald:#12826A; --emerald-light:#E6F5F1;
+  --amber:#B4690E; --amber-light:#FEF6E7; --violet:#6B4FA0; --violet-light:#F0EBF8; --slate:#4F6272; --slate-light:#EEF2F5;
+  --local-l:#FEF6E7; --domestic-l:#E8F3F8; --item-l:#E6F5F1; --gov-l:#F0EBF8; --person-l:#EEF2F5; --center-l:#E8EEF3;
+  --local:#B4690E; --domestic:#1E6B8A; --item:#12826A; --gov:#6B4FA0; --person:#4F6272;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans CJK KR","NanumGothic","Gothic A1","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px;-webkit-text-size-adjust:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:24px 28px 48px}
+header.hero{background:var(--navy);color:#fff;border-radius:18px;padding:28px 32px;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.hero .eyebrow{font-size:13px;letter-spacing:.08em;color:#9FC3D6;font-weight:600}
+.hero h1{margin:6px 0 8px;font-size:30px;line-height:1.25}
+.hero p{margin:0;color:#D6E3EC;max-width:760px}
+.hero .meta{font-size:13px;color:#B9CDDA;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:4px solid var(--c)}
+.stat b{display:block;font-size:22px;color:var(--navy)}
+.stat span{font-size:13px;color:var(--muted)}
+section{margin-top:28px}
+h2{font-size:20px;color:var(--navy);margin:0 0 6px}
+.caption{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;background:#EEF3F6;border-radius:12px;padding:5px}
+.filters button{min-height:42px;min-width:64px;padding:6px 16px;border:0;border-radius:9px;background:transparent;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.filters button:focus-visible,.node:focus-visible,.mnode:focus-visible,summary:focus-visible{outline:3px solid #F2B04B;outline-offset:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-left:auto}
+.legend i{display:inline-block;width:26px;height:0;border-top:2.5px solid #6B7C8A;vertical-align:middle;margin-right:6px}
+.legend i.dash{border-top-style:dashed}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.maparea{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.diagram{border:1px solid var(--line);border-radius:14px;background:#FBFCFD;overflow:hidden}
+.diagram svg{display:block;width:100%;height:auto}
+.detail{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px;position:sticky;top:16px;min-height:260px}
+.detail .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;background:var(--c,var(--navy))}
+.detail h3{margin:10px 0 2px;font-size:19px;color:var(--navy)}
+.detail .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.detail p.note{margin:0 0 12px}
+.detail h4{margin:14px 0 6px;font-size:14px;color:var(--muted)}
+.detail ul{list-style:none;padding:0;margin:0}
+.detail li{margin:0 0 6px}
+.detail li button{width:100%;text-align:left;min-height:40px;border:1px solid var(--line);background:#FBFCFD;border-radius:9px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.detail li button:hover{background:var(--steel-light)}
+.detail li .rel{color:var(--steel);font-weight:600}
+.detail .hint{color:var(--muted);font-size:14px}
+.detail .open{margin-top:10px;min-height:42px;width:100%;border:0;border-radius:9px;background:var(--navy);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.mobilemap{display:none}
+.note-under{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+.tablewrap{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+tbody tr:nth-child(even){background:#F8FAFB}
+td.nw{white-space:nowrap;font-weight:600;color:var(--navy)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--emerald-light);color:#0B6653}
+.pill.talk{background:var(--steel-light);color:#155570}
+.pill.review{background:var(--amber-light);color:#8A4F08}
+.cards{display:none}
+.chk{background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:14px;padding:6px 18px}
+.chk ol{margin:8px 0;padding-left:24px}
+.chk li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.chk li:last-child{border-bottom:0}
+.chk li b{color:var(--navy)}
+.chk li span{display:block;color:var(--muted);font-size:13.5px}
+footer{margin-top:32px;color:var(--muted);font-size:13px;text-align:center}
+.confirm{color:#8A4F08;font-weight:600}
+
+/* SVG */
+svg .edge line, svg .edge path{stroke:#7C8D9B;stroke-width:1.6;fill:none}
+svg .edge.dashed line, svg .edge.dashed path{stroke-dasharray:6 5}
+svg .elabel rect{fill:#fff;fill-opacity:.94;stroke:#E3EAF0}
+svg .elabel text{font-size:12px;fill:#3D4E5C}
+svg .node{cursor:pointer}
+svg .node rect.box{fill:#fff;stroke:#C9D5DE;stroke-width:1.2}
+svg .node.sel rect.box{stroke:var(--navy);stroke-width:2.6}
+svg .node text.t{font-weight:700;fill:var(--ink);font-size:14.5px}
+svg .node text.d{fill:var(--muted);font-size:12px}
+svg .node.center rect.box{fill:var(--navy);stroke:var(--navy)}
+svg .node.center text.t{fill:#fff;font-size:24px}
+svg .node.center text.d{fill:#CFE0EA;font-size:13px}
+svg .node.grp rect.box{fill:var(--gl);stroke:var(--gc);stroke-width:1.6}
+svg .dim{opacity:.2}
+svg .node.grp text.t{font-size:16px}
+
+/* Tablet */
+@media (max-width:1023px){
+  .wrap{padding:18px 18px 40px}
+  .maparea{grid-template-columns:1fr}
+  .detail{position:static;min-height:0}
+  .stats{grid-template-columns:repeat(5,1fr);gap:8px}
+  .hero h1{font-size:26px}
+}
+/* Tablet + Mobile: stacked map */
+@media (max-width:1023px){
+  .diagram{display:none}
+  .mobilemap{display:block}
+}
+/* Mobile */
+@media (max-width:767px){
+  body{font-size:14.5px}
+  .wrap{padding:12px 12px 32px}
+  header.hero{padding:20px 18px;border-radius:14px}
+  .hero h1{font-size:22px}
+  .hero .meta{text-align:left}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats .stat:first-child{grid-column:1 / -1}
+  .card{padding:12px}
+  .legend{margin-left:0}
+  .filters{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+  .filters button{min-width:0;padding:6px 8px}
+  .tablewrap{display:none}
+  .cards{display:grid;gap:10px}
+  .rcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:4px solid var(--c,var(--navy))}
+  .rcard .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .rcard .name{font-weight:700;color:var(--navy)}
+  .rcard .kind{font-size:12.5px;color:var(--muted)}
+  .rcard dl{display:grid;grid-template-columns:76px 1fr;gap:4px 8px;margin:8px 0 0;font-size:13.5px}
+  .rcard dt{color:var(--muted)}
+  .rcard dd{margin:0}
+}
+/* Mobile map */
+.mcenter{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;text-align:center;cursor:pointer;border:0;width:100%;font:inherit}
+.mcenter b{display:block;font-size:20px}
+.mcenter span{font-size:13px;color:#CFE0EA}
+.mgroup{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff;overflow:hidden}
+.mgroup>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;align-items:center;gap:10px;min-height:48px;background:var(--gl);border-left:5px solid var(--gc)}
+.mgroup>summary::-webkit-details-marker{display:none}
+.mgroup>summary .gt{font-weight:700;color:var(--navy);flex:1}
+.mgroup>summary .gc{font-size:13px;color:var(--muted)}
+.mgroup>summary .chev{color:var(--muted);transition:transform .15s}
+.mgroup[open]>summary .chev{transform:rotate(90deg)}
+.mlist{padding:6px 10px 10px}
+.mnode{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gc);border-radius:10px;padding:8px 12px;margin-top:6px;font:inherit;cursor:pointer;min-height:48px;color:var(--ink)}
+.mnode.sel{border-color:var(--navy);box-shadow:0 0 0 1.5px var(--navy)}
+.mnode .mt{font-weight:700;display:block}
+.mnode .md{font-size:12.5px;color:var(--muted);display:block}
+.mnode .mr{font-size:12.5px;color:var(--steel);display:block;margin-top:2px}
+.mnode .mr em{font-style:normal;color:var(--muted)}
+.mextra{font-size:13px;color:var(--muted);margin:10px 4px 2px;font-weight:600}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .filters{display:none}
+  .detail{position:static}
+  .diagram{display:block !important}
+  .mobilemap{display:none !important}
+  .tablewrap{display:block !important;overflow:visible}
+  .cards{display:none !important}
+  section{break-inside:auto}
+  tr{break-inside:avoid}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">ONNAMU · 인도네시아 진출</div>
+      <h1>온나무 인도네시아 진출 관계도</h1>
+      <p>온나무를 중심에 두고 현지 파트너, 국내 파트너, 협력사 아이템(상품·서비스), 정부·기관, 주요 인물의 관계를 한 장에서 봅니다.</p>
+    </div>
+    <div class="meta">기준일 2026-12-30<br>내부 검토용 초안</div>
+  </header>
+  <div class="stats" id="stats"></div>
+
+  <section id="map">
+    <h2>관계도</h2>
+    <p class="caption">실선은 기록으로 확인된 관계, 점선은 협의·검토 중이거나 확인이 필요한 관계입니다. 노드를 누르면 설명이 나옵니다.</p>
+    <div class="card">
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="층 선택"></div>
+        <div class="legend">
+          <span><i></i>확인된 관계</span><span><i class="dash"></i>협의·검토·확인 필요</span>
+        </div>
+      </div>
+      <div class="legend" id="colorlegend" style="margin:0 0 12px"></div>
+      <div class="maparea">
+        <div>
+          <div class="diagram" id="diagram"></div>
+          <div class="mobilemap" id="mobilemap"></div>
+        </div>
+        <aside class="detail" id="detail" aria-live="polite"></aside>
+      </div>
+      <p class="note-under">전체 화면은 다섯 묶음만 보여 줍니다. 현지·국내·아이템·기관·인물을 고르면 그 묶음의 주체와 관계 이름이 펼쳐집니다.</p>
+    </div>
+  </section>
+
+  <section id="relations">
+    <h2>관계 목록</h2>
+    <p class="caption">주체별 구분, 관계·역할, 연결 아이템, 상태와 출처입니다.</p>
+    <div class="tablewrap"><table id="reltable"></table></div>
+    <div class="cards" id="relcards"></div>
+  </section>
+
+  <section id="items">
+    <h2>아이템과 인도네시아 채널</h2>
+    <p class="caption">협력사 아이템별 보유·제안 주체와 목표 채널입니다.</p>
+    <div class="tablewrap"><table id="itemtable"></table></div>
+    <div class="cards" id="itemcards"></div>
+  </section>
+
+  <section id="checks">
+    <h2>확인 필요</h2>
+    <p class="caption">자료만으로는 확정할 수 없어 확인이 필요한 항목입니다.</p>
+    <div class="chk"><ol id="checklist"></ol></div>
+  </section>
+
+  <footer>주식회사 온나무 · 인도네시아 진출 관계도 · 2026-12-30 초안 · 연락처와 대외비 자료는 포함하지 않았습니다.</footer>
+</div>
+<script>
+var NODES = [
+  { id: "onnamu", label: "온나무", detail: "인도네시아 진출 중심", group: "center", note: "주식회사 온나무. 사업 기획·현지화·한국과 인도네시아 사이 조율을 맡는 중심으로 정리했습니다." },
+
+  { id: "cita", label: "Cita Lintas", detail: "현지화·e-katalog·시장 분석", group: "local", note: "브라이튼 한국 소프트웨어의 현지화, e-katalog 판매, 현지 시장 분석을 맡는 현지 사업 파트너. 12/29 회의록은 대표 검토 대기 초안입니다." },
+  { id: "ate", label: "ATE", detail: "Aura Tri Estrella", group: "local", note: "PEF 유통 제안서에서 온나무·브라이튼과 동등한 공동 제안 주체. 구체 역할과 업종은 [확인 필요]." },
+  { id: "kenda", label: "KENDA Research", detail: "IoT 센서", group: "local", note: "대표 설명상 ATE와 관련된 IoT 센서 회사. ATE와의 정확한 관계는 [확인 필요]." },
+  { id: "maximus", label: "PT Maximus", detail: "ICT 컨설팅·SI", group: "local", note: "자카르타 ICT 컨설팅·시스템 통합. 12/7 온나무·브라이튼과 미팅. 협력 범위는 [확인 필요]." },
+  { id: "aher", label: "아헤르", detail: "스마트 농촌 앱 로컬 배포", group: "local", note: "12/29 오전 회의에서 스마트 농촌 통합 앱의 로컬 배포 담당으로 언급. Cita Lintas와 같은 곳인지는 [확인 필요]." },
+  { id: "ava", label: "AVA 법인", detail: "2027년 1월 초 설립 예정", group: "local", note: "천안시 대표단 자료와 비즈니스 미팅을 조율할 현지 창구로 설립 예정. 설립 주체와 온나무 관계는 [확인 필요]." },
+  { id: "yomart", label: "Yomart", detail: "반둥 미니마켓 · 유통 후보", group: "local", note: "Yogya Group 미니마켓. PEF 가공 식품의 유통 후보(제안서 기준). 실제 접촉 여부는 [확인 필요]." },
+  { id: "k3", label: "K3MART", detail: "자카르타 K-푸드 · 유통 후보", group: "local", note: "자카르타 수도권 한국 상품 매장. KIIP 12번 A등급, PEF 유통 후보. 실제 접촉 여부는 [확인 필요]." },
+  { id: "takaful", label: "Takaful Umum", detail: "B LMS 도입 대상", group: "local", note: "Cita Lintas 경유 LMS 도입 대상. 2027년 1월 MOU, 2월 계약 목표. 회의록 초안 기준." },
+  { id: "rizaSide", label: "리자 씨 측", detail: "사와르나·칠레곤 신도시", group: "local", note: "사와르나 신도시의 전략 파트너를 찾고, 칠레곤 신도시를 대안으로 제안한 개발 측. 마을부 차관과 동일인인지는 [확인 필요]." },
+
+  { id: "brighten", label: "㈜브라이튼", detail: "최우선 협력사 · MOU", group: "domestic", note: "2024.04.16 온나무와 MOU(AI 도슨트와 GLO 히스토리 사업화). 가상박물관 파트너, 최우선 협력사. PEF 공동 제안 주체." },
+  { id: "korusing", label: "㈜코러싱", detail: "PEF 장비 · 협의 중", group: "domestic", note: "코러싱 PEF 장비 제조사. 브라이튼이 홍보영상을 제작. 국내 PEF 기술 파트너는 협의 중으로 정리되어 있습니다." },
+  { id: "cheonan", label: "천안시", detail: "반둥 연계 · 대표단", group: "domestic", note: "반둥 자매도시 연계. 2027년 8월 JKPI에 대표단 방문 계획. KIIP 01번 A등급." },
+  { id: "pohang", label: "포항 문화관광 포럼", detail: "업체 동행 검토", group: "domestic", note: "약 50개 업체 소속. 3~5개 업체를 인도네시아에 동행시키는 방안을 검토." },
+  { id: "kotra", label: "KOTRA", detail: "서비스 BM 지원사업", group: "domestic", note: "2027 서비스 BM 해외진출 지원사업. 한복 자카르타 초안 마감 2026-12-31 18:00 KST. 제출안 확정은 [확인 필요]." },
+
+  { id: "glo", label: "GLO PROMO", detail: "다국어 AI 아바타 안내", group: "item", note: "온나무 핵심 솔루션. 실물 기반 AI 아바타가 관광지·박물관·전시·행사를 다국어로 안내." },
+  { id: "ivm", label: "Project IVM", detail: "반튼 가상박물관", group: "item", note: "인도네시아 반튼 술탄국 가상박물관. 온나무 기획·제작, 파트너사 브라이튼. 4개 언어 기획." },
+  { id: "pef", label: "코러싱 PEF", detail: "식품 비열 전처리", group: "item", note: "펄스 전기장 식품 가공. 온나무 × 브라이튼 × ATE 공동 제안 초안(검토중). 대상 채널 Yomart·K3MART." },
+  { id: "lms", label: "브라이튼 B LMS", detail: "한·영·인니어 LMS", group: "item", note: "브라이튼 학습관리시스템. 화면·강의를 한국어·영어·인도네시아어로 제공. Takaful Umum 도입 논의." },
+  { id: "park", label: "스마트 주차관제", detail: "AI·LiDAR · 브라이튼", group: "item", note: "브라이튼(SUNGIL) AI·LiDAR 스마트 주차관제. 지자체·캠퍼스·스마트시티 적용 검토." },
+  { id: "led", label: "LEDCMS", detail: "화면 통합 관리 · 브라이튼", group: "item", note: "브라이튼 디지털 화면 통합 CMS. 공공시설·스마트 마을·전시 공간 제안 후보." },
+  { id: "storage", label: "소형 스마트 스토리지(검토)", detail: "마을 창고", group: "item", note: "마을 단위 스마트 스토리지. 검토 단계. 세부 내용은 이 관계도에 넣지 않았습니다." },
+  { id: "hanbok", label: "한복 자카르타 BM", detail: "KOTRA 2027 초안", group: "item", note: "KOTRA 2027 서비스 BM 해외진출용 한복 자카르타 사업계획서 초안. 제출안 확정은 [확인 필요]." },
+  { id: "glass", label: "스마트 글라스", detail: "경찰청 제안 초안", group: "item", note: "인도네시아 경찰청 대상 스마트 글라스 제안서 초안. 대표 협의 대기." },
+  { id: "bandros", label: "Bandros 몰입형 버스", detail: "반둥 파일럿 논의", group: "item", note: "반둥 Bandros 몰입형 버스 파일럿. Cita Lintas가 관광문화청과 기회 확보를 맡는 것으로 회의록 초안에 적혀 있습니다." },
+  { id: "sensor", label: "IoT 센서", detail: "KENDA Research", group: "item", note: "통합 농산업 자료의 토양·기상 센서. 창고·콜드체인용 센서 제공 여부는 [확인 필요]." },
+
+  { id: "kemendes", label: "마을·낙후지역개발부", detail: "IFSIV · 마을 협력", group: "gov", note: "스마트 스토리지·마을 협력 관할 부처. IFSIV 조달 방식은 [확인 필요]." },
+  { id: "kiip", label: "KIIP", detail: "한-인니 혁신 파트너스", group: "gov", note: "KIIP 2027. A등급 4건: 헤리티지 XR 버스, 스마트 스토리지, 천안시 및 소재기업, K3마트 유통. 온나무의 KIIP 내 역할은 [확인 필요]." },
+  { id: "bandung", label: "반둥시청·관광문화청", detail: "Bandros · KIIP", group: "gov", note: "반둥 코리아 파빌리온 제안, Bandros 몰입형 버스 파일럿 논의 대상." },
+  { id: "museum", label: "인도네시아박물관협회", detail: "VR360 미팅 예정", group: "gov", note: "2027년 1월 Cita Lintas가 VR360 박물관 묶음 상품 미팅 예정." },
+  { id: "polban", label: "POLBAN", detail: "스마트 스토리지 조건", group: "gov", note: "스마트 스토리지는 POLBAN과 함께해야 한다는 조건이 언급됨. 공식 근거·MOU는 [확인 필요]." },
+  { id: "itb", label: "ITB", detail: "창고·디지털 트윈", group: "gov", note: "스마트 창고·콜드체인 공동, Bandros 반둥 디지털 트윈 공동 개발 후보. MOU 여부는 [확인 필요]." },
+  { id: "upi", label: "UPI", detail: "KIIP 세미나 · 디지털 트윈", group: "gov", note: "12/21 KIIP 미니세미나 주최. Bandros 디지털 트윈 공동 개발 후보." },
+  { id: "polri", label: "인도네시아 경찰청", detail: "스마트 글라스 제안 대상", group: "gov", note: "스마트 글라스·시큐리티 제안 대상. 첫 접촉 창구는 [확인 필요]." },
+
+  { id: "ceo", label: "이석민", detail: "대표이사 · KIIP 공동의장", group: "person", note: "온나무 대표이사. 반둥 거주, Project IVM 총괄, KIIP 공동의장." },
+  { id: "groot", label: "오인희", detail: "기획·자료 검토", group: "person", note: "groot5. Project IVM 기획·자료 검토, 제안서 검토." },
+  { id: "afi", label: "Adinda Afi", detail: "일정 관리·조정", group: "person", note: "전체 스케줄 관리·조정. Cita Lintas·최경희 교수 회의록 작성." },
+  { id: "reval", label: "Reval", detail: "개발 · 가상박물관", group: "person", note: "개발, 가상박물관 초안·목업 제작." },
+  { id: "hyejin", label: "김혜진", detail: "회의록 · 경영지원", group: "person", note: "12/29 오전 회의록 작성. 한복 자카르타 BM v2 작성." },
+  { id: "rayyan", label: "Rayyan", detail: "IVM 콘텐츠 협업", group: "person", note: "Project IVM 콘텐츠(FOES, metadwipa) 협업. 현재 역할은 [확인 필요]." },
+  { id: "choi", label: "최경희 교수", detail: "2월부터 KIIP 자문", group: "person", note: "2월부터 KIIP 자문위원. 사와르나 협력 조율, 스마트 창고·칠레곤 논의." },
+  { id: "lee", label: "이유경 교수", detail: "천안–반둥 조율", group: "person", note: "백석문화대. 천안시 대표단 방문 준비 조율 대상. 12/21 Maranatha 방문." },
+  { id: "riza", label: "Riza Lesmana Wazdi", detail: "사와르나·숨바와 현지 파트너", group: "person", note: "사와르나·숨바와 신도시 현지 파트너. PT. Dragon Fly Century Group Indonesia CEO. 12/27 SRG 창고증권과 사와르나 파일럿 제안." },
+  { id: "nano", label: "Nano Sarjono", detail: "사와르나 파트너", group: "person", note: "Riza의 사와르나 파트너. 법인 설립. PT Parama Laga Energi 대표, KADIN 서자바 직업훈련 위원회." },
+  { id: "ahmad", label: "Ahmad Riza Patria", detail: "마을부 차관", group: "person", note: "마을·낙후지역개발부 차관. 대표가 면담한 마을 협력 참고 인물." },
+];
+
+var EDGES = [
+  { from: "onnamu", to: "g_local", label: "현지 파트너", layers: ["all"] },
+  { from: "onnamu", to: "g_domestic", label: "국내 파트너", layers: ["all"] },
+  { from: "onnamu", to: "g_item", label: "상품·서비스", layers: ["all"] },
+  { from: "onnamu", to: "g_gov", label: "정부·기관", layers: ["all"] },
+  { from: "onnamu", to: "g_person", label: "주요 인물", layers: ["all"] },
+
+  { from: "onnamu", to: "cita", label: "현지 사업 파트너", dashed: true, layers: ["local"] },
+  { from: "onnamu", to: "ate", label: "공동 제안", dashed: true, layers: ["local"] },
+  { from: "ate", to: "kenda", label: "관련 센서 회사", dashed: true, layers: ["local"] },
+  { from: "onnamu", to: "maximus", label: "미팅 · 범위 확인", dashed: true, layers: ["local"] },
+  { from: "onnamu", to: "aher", label: "로컬 배포", dashed: true, layers: ["local"] },
+  { from: "onnamu", to: "ava", label: "현지 창구 예정", dashed: true, layers: ["local"] },
+  { from: "onnamu", to: "yomart", label: "유통 후보", dashed: true, layers: ["local"] },
+  { from: "onnamu", to: "k3", label: "유통 후보", dashed: true, layers: ["local"] },
+  { from: "cita", to: "takaful", label: "LMS 도입 협의", dashed: true, layers: ["local"] },
+  { from: "onnamu", to: "rizaSide", label: "신도시 협력", dashed: true, layers: ["local"] },
+  { from: "brighten", to: "cita", label: "현지화·판매", dashed: true, layers: ["local"] },
+
+  { from: "onnamu", to: "brighten", label: "MOU · 최우선 협력", layers: ["domestic"] },
+  { from: "brighten", to: "korusing", label: "PEF 홍보·연계", dashed: true, layers: ["domestic"] },
+  { from: "onnamu", to: "ate", label: "공동 제안", dashed: true, layers: ["domestic"] },
+  { from: "brighten", to: "ate", label: "공동 제안", dashed: true, layers: ["domestic"] },
+  { from: "onnamu", to: "cheonan", label: "반둥 연계", dashed: true, layers: ["domestic"] },
+  { from: "onnamu", to: "pohang", label: "동행 검토", dashed: true, layers: ["domestic"] },
+  { from: "onnamu", to: "kotra", label: "지원사업 신청", dashed: true, layers: ["domestic"] },
+
+  { from: "onnamu", to: "glo", label: "자체 솔루션", layers: ["item"] },
+  { from: "onnamu", to: "ivm", label: "기획·제작", layers: ["item"] },
+  { from: "brighten", to: "ivm", label: "파트너", layers: ["item"] },
+  { from: "onnamu", to: "pef", label: "공동 제안", dashed: true, layers: ["item"] },
+  { from: "korusing", to: "pef", label: "기술·장비", layers: ["item"] },
+  { from: "brighten", to: "lms", label: "제품", layers: ["item"] },
+  { from: "brighten", to: "park", label: "제품", layers: ["item"] },
+  { from: "brighten", to: "led", label: "제품", layers: ["item"] },
+  { from: "onnamu", to: "storage", label: "검토", dashed: true, layers: ["item"] },
+  { from: "onnamu", to: "hanbok", label: "지원사업 초안", dashed: true, layers: ["item"] },
+  { from: "onnamu", to: "glass", label: "제안 초안", dashed: true, layers: ["item"] },
+  { from: "cita", to: "bandros", label: "파일럿 논의", dashed: true, layers: ["item"] },
+  { from: "kenda", to: "sensor", label: "센서", dashed: true, layers: ["item"] },
+  { from: "pef", to: "yomart", label: "유통 후보", dashed: true, layers: ["item"] },
+  { from: "pef", to: "k3", label: "유통 후보", dashed: true, layers: ["item"] },
+
+  { from: "onnamu", to: "kemendes", label: "마을 협력", dashed: true, layers: ["gov"] },
+  { from: "onnamu", to: "kiip", label: "KIIP 참여", dashed: true, layers: ["gov"] },
+  { from: "cita", to: "bandung", label: "Bandros 파일럿", dashed: true, layers: ["gov"] },
+  { from: "cita", to: "museum", label: "VR360 미팅", dashed: true, layers: ["gov"] },
+  { from: "onnamu", to: "polban", label: "협력 조건", dashed: true, layers: ["gov"] },
+  { from: "onnamu", to: "itb", label: "공동 검토", dashed: true, layers: ["gov"] },
+  { from: "onnamu", to: "upi", label: "KIIP 행사", dashed: true, layers: ["gov"] },
+  { from: "onnamu", to: "polri", label: "제안 대상", dashed: true, layers: ["gov"] },
+  { from: "onnamu", to: "kotra", label: "지원사업", dashed: true, layers: ["gov"] },
+
+  { from: "ceo", to: "onnamu", label: "대표", layers: ["person"] },
+  { from: "groot", to: "onnamu", label: "기획·검토", layers: ["person"] },
+  { from: "afi", to: "onnamu", label: "일정 조정", layers: ["person"] },
+  { from: "reval", to: "onnamu", label: "개발", layers: ["person"] },
+  { from: "hyejin", to: "onnamu", label: "회의록·경영지원", layers: ["person"] },
+  { from: "rayyan", to: "onnamu", label: "IVM 콘텐츠", dashed: true, layers: ["person"] },
+  { from: "choi", to: "onnamu", label: "KIIP 자문", dashed: true, layers: ["person"] },
+  { from: "lee", to: "onnamu", label: "천안–반둥 조율", dashed: true, layers: ["person"] },
+  { from: "riza", to: "onnamu", label: "신도시 현지 파트너", dashed: true, layers: ["person"] },
+  { from: "nano", to: "riza", label: "사와르나 파트너", dashed: true, layers: ["person"] },
+  { from: "ceo", to: "ahmad", label: "면담", layers: ["person"] },
+  { from: "ceo", to: "riza", label: "협의", dashed: true, layers: ["person"] },
+];
+
+
+var REL_ROWS = [
+  ["㈜브라이튼", "국내 파트너", "2024.04.16 MOU(AI 도슨트·GLO 히스토리). 최우선 협력사, 가상박물관 파트너. PEF 공동 제안", "IVM, B LMS, 주차관제, LEDCMS, PEF", "확정(MOU) · 공동제안 검토중", "MOU 기록, 브라이튼 허브, PEF 제안서"],
+  ["㈜코러싱", "국내 협력사", "PEF 장비 제조. 브라이튼이 홍보영상 제작. 국내 PEF 기술 파트너는 협의 중", "코러싱 PEF", "협의중", "팀그루트5 공유자료, 현지 파트너 정리"],
+  ["천안시", "국내 기관", "반둥 연계. 2027년 8월 JKPI 대표단 방문 계획", "Bandros, KIIP", "검토", "Cita Lintas 회의록 초안, KIIP"],
+  ["포항 문화관광 포럼", "국내 네트워크", "소속 업체 3~5곳의 인도네시아 동행 검토", "문화·F&B", "검토", "12/29 오전 회의록"],
+  ["KOTRA", "국내 지원기관", "2027 서비스 BM 해외진출 지원사업", "한복 자카르타 BM", "검토", "한복 자카르타 서비스 BM, 지원사업 현황"],
+  ["Cita Lintas", "현지 파트너", "브라이튼 소프트웨어 현지화, e-katalog 판매, 현지 시장 분석. 회의록은 대표 검토 대기", "B LMS, VR360, Bandros", "협의중", "Cita Lintas 회의록 초안"],
+  ["ATE (Aura Tri Estrella)", "현지 파트너", "PEF 유통 제안의 동등한 공동 제안 주체. 구체 역할 [확인 필요]", "코러싱 PEF", "검토", "PEF 제안서 v1.4, ATE 소개서"],
+  ["KENDA Research", "현지 협력사", "ATE 관련 IoT 센서 회사로 보임. 관계 [확인 필요]", "IoT 센서", "검토", "Integrated Agroindustry 요약"],
+  ["PT Maximus", "현지 파트너", "12/7 온나무·브라이튼과 미팅. 협력 범위 [확인 필요]", "스마트 캠퍼스", "검토", "현지 파트너 정리, PT_Maximus"],
+  ["아헤르", "현지 파트너", "스마트 농촌 통합 앱 로컬 배포. Cita Lintas와 동일 여부 [확인 필요]", "스마트 농촌 앱", "협의중", "12/29 오전 회의록"],
+  ["AVA 법인", "현지(설립 예정)", "2027년 1월 초 설립 예정. 천안 대표단 현지 창구. 설립 주체 [확인 필요]", "천안–반둥", "검토", "Cita Lintas 회의록 초안"],
+  ["Takaful Umum", "현지 고객", "브라이튼 LMS 도입. 2027년 1월 MOU, 2월 계약 목표", "B LMS", "협의중", "Cita Lintas 회의록 초안"],
+  ["Yomart", "유통 채널", "PEF 가공 식품 유통 후보. 접촉 여부 [확인 필요]", "PEF 가공 식품", "검토", "Yomart·K3MART 요약, PEF 제안서"],
+  ["K3MART", "유통 채널", "KIIP 12번 A등급. PEF 유통 후보. 접촉 여부 [확인 필요]", "PEF, 한국 소비재", "검토", "KIIP 허브, PEF 제안서"],
+  ["리자 씨 측", "현지 개발 측", "사와르나 전략 파트너 요청, 칠레곤 신도시 대안. 차관과 동일인 [확인 필요]", "사와르나, 스마트 창고", "협의중", "최경희 교수 미팅 회의록"],
+  ["마을·낙후지역개발부", "정부", "IFSIV·마을 단위 스마트 스토리지 관할", "소형 스마트 스토리지(검토)", "검토", "12/29 회의록, 현지 파트너 정리"],
+  ["KIIP", "협력 플랫폼", "17개 아이템 검토. 온나무 역할 [확인 필요]", "XR 버스, 스토리지, 천안, K3마트", "협의중", "KIIP 2027 허브"],
+  ["반둥시청·관광문화청", "지자체", "Bandros 파일럿, KIIP 연계", "Bandros, IVM", "협의중", "Cita Lintas 회의록 초안"],
+  ["인도네시아박물관협회", "기관", "2027년 1월 VR360 미팅 예정", "VR360 박물관", "검토", "Cita Lintas 회의록 초안"],
+  ["POLBAN", "대학", "스마트 스토리지 협력 조건으로 언급. MOU [확인 필요]", "소형 스마트 스토리지(검토)", "검토", "소형 스마트 스토리지 허브"],
+  ["ITB", "대학", "스마트 창고 공동, Bandros 디지털 트윈. MOU [확인 필요]", "스마트 스토리지, Bandros", "검토", "최경희 교수 회의록, Cita 초안"],
+  ["UPI", "대학", "12/21 KIIP 미니세미나 주최. 디지털 트윈 후보", "KIIP, Bandros", "협의중", "현지 파트너 정리"],
+  ["인도네시아 경찰청", "정부", "스마트 글라스 제안 대상. 첫 접촉 창구 [확인 필요]", "스마트 글라스", "검토", "12/29 오전 회의록, 현지 파트너 정리"],
+  ["이석민", "온나무", "대표이사. 현지 사업 총괄, KIIP 공동의장", "전체", "확정", "대표 노트"],
+  ["오인희", "온나무 팀", "기획·자료 검토", "IVM, PEF 제안서", "확정", "팀 역할"],
+  ["Adinda Afi", "온나무 팀", "일정 관리·조정, 회의록 작성", "IVM, KIIP", "확정", "현지 파트너 정리"],
+  ["Reval", "온나무 팀", "개발, 가상박물관 초안·목업", "Project IVM", "확정", "팀 역할"],
+  ["김혜진", "온나무 팀", "12/29 회의록, 한복 자카르타 BM v2", "한복 자카르타 BM", "확정", "12/29 회의록, 한복 BM 노트"],
+  ["Rayyan", "협업", "IVM 콘텐츠(FOES) 협업. 현재 역할 [확인 필요]", "Project IVM", "협의중", "현지 파트너 정리"],
+  ["최경희 교수", "자문", "2월부터 KIIP 자문위원. 사와르나 협력 조율", "KIIP, 스마트 창고", "협의중", "최경희 교수 미팅 회의록"],
+  ["이유경 교수", "국내 교수", "천안시 대표단 준비 조율", "천안–반둥", "협의중", "Cita Lintas 회의록 초안"],
+  ["Riza Lesmana Wazdi", "현지 인물", "사와르나·숨바와 신도시 현지 파트너. SRG·사와르나 파일럿 제안", "사와르나 SEZ", "협의중", "Riza 대화 정리"],
+  ["Nano Sarjono", "현지 인물", "Riza의 사와르나 파트너. 법인 설립", "사와르나", "협의중", "Riza 대화 정리"],
+  ["Ahmad Riza Patria", "정부 인물", "마을부 차관. 대표 면담. 마을 협력 참고", "마을 협력", "협의중", "소형 스마트 스토리지 허브, 현지 파트너 정리"],
+];
+
+var ITEM_ROWS = [
+  ["GLO PROMO", "온나무", "관광지·박물관·전시·행사 다국어 안내", "자체 솔루션"],
+  ["Project IVM 가상박물관", "온나무, 파트너 브라이튼", "반튼 문화유산, 박물관협회 VR360 논의", "진행"],
+  ["코러싱 PEF", "코러싱 기술, 온나무·브라이튼·ATE 공동 제안", "Yomart, K3MART", "검토중"],
+  ["브라이튼 B LMS", "브라이튼", "Cita Lintas 경유, Takaful Umum", "협의중"],
+  ["스마트 주차관제", "브라이튼", "지자체·캠퍼스·스마트시티 검토", "검토"],
+  ["LEDCMS", "브라이튼", "공공시설·스마트 마을·전시 검토", "검토"],
+  ["소형 스마트 스토리지(검토)", "온나무", "마을 창고, POLBAN·마을부 연계 검토", "검토"],
+  ["한복 자카르타 서비스 BM", "온나무", "KOTRA 2027, 자카르타", "검토"],
+  ["스마트 글라스", "온나무 제안 초안", "인도네시아 경찰청", "검토"],
+  ["Bandros 몰입형 버스", "Cita Lintas 논의, 온나무 조율", "반둥 관광문화청", "협의중"],
+  ["IoT 센서", "KENDA Research", "농산업·창고 연계 검토", "검토"],
+];
+
+
+var GROUPS = [
+  { id: "g_local", group: "local", label: "현지 파트너", detail: "인도네시아 기업·유통" },
+  { id: "g_domestic", group: "domestic", label: "국내 파트너", detail: "한국 협력사·기관" },
+  { id: "g_item", group: "item", label: "협력사 아이템", detail: "상품·서비스" },
+  { id: "g_gov", group: "gov", label: "정부·기관", detail: "부처·대학·협회" },
+  { id: "g_person", group: "person", label: "주요 인물", detail: "대표·팀·파트너" },
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+var GLABEL = {center:"중심", local:"현지 파트너", domestic:"국내 파트너", item:"협력사 아이템", gov:"정부·기관", person:"주요 인물"};
+var LAYERS = [
+  {value:"all", label:"전체"}, {value:"local", label:"현지"}, {value:"domestic", label:"국내"},
+  {value:"item", label:"아이템"}, {value:"gov", label:"기관"}, {value:"person", label:"인물"}
+];
+var CHECKS = [
+  ["ATE의 구체 역할과 업종", "공동 제안 주체로만 확인됨"],
+  ["브라이튼의 PEF 장비 공급 범위", "제안서에 [확인 필요]로 남아 있음"],
+  ["Cita Lintas와 아헤르가 같은 파트너인지", "회의록 표현이 다름"],
+  ["Cita Lintas와의 계약·MOU 여부", "12/29 회의록은 대표 검토 대기 초안"],
+  ["Yomart·K3MART 공유 목적과 실제 접촉 여부", ""],
+  ["KENDA Research와 ATE의 관계", ""],
+  ["PT Maximus의 협력 범위", ""],
+  ["AVA 법인 설립 주체와 온나무 관계", ""],
+  ["최경희 교수 회의록의 리자 씨와 마을부 차관이 동일인인지", ""],
+  ["POLBAN·ITB 협력의 공식 근거와 MOU 여부", ""],
+  ["온나무의 KIIP 내 역할", ""]
+];
+var NODE = {}; NODES.forEach(function(n){ NODE[n.id] = n; });
+var GROUP = {}; GROUPS.forEach(function(g){ GROUP[g.id] = g; });
+function info(id){
+  if (GROUP[id]) { var g = GROUP[id]; var cnt = NODES.filter(function(n){return n.group===g.group;}).length;
+    return {id:id, label:g.label, detail:g.detail + " · " + cnt + (g.group==="person"?"명":(g.group==="item"?"개":"곳")), group:g.group, isGroup:true}; }
+  var n = NODE[id]; return {id:id, label:n.label, detail:n.detail, group:n.group, note:n.note};
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function mark(s){ return esc(s).replace(/\[확인 필요\]/g, '<span class="confirm">[확인 필요]</span>'); }
+
+var state = { layer:"all", selected:null };
+
+/* ---------- visible set ---------- */
+function visible(layer){
+  var edges = EDGES.filter(function(e){ return e.layers.indexOf(layer) >= 0; });
+  var ids = ["onnamu"];
+  if (layer === "all") GROUPS.forEach(function(g){ ids.push(g.id); });
+  else {
+    NODES.filter(function(n){ return n.group === layer; }).forEach(function(n){ ids.push(n.id); });
+    edges.forEach(function(e){ if (ids.indexOf(e.from)<0) ids.push(e.from); if (ids.indexOf(e.to)<0) ids.push(e.to); });
+  }
+  return { ids: ids, edges: edges };
+}
+
+/* ---------- desktop layout: radial sectors ---------- */
+var NW = 184, NH = 60;
+var LAY = {
+  all: { W: 1200, H: 720, P: {
+    onnamu: [600, 350],
+    g_domestic: [170, 215], g_item: [170, 490],
+    g_local: [1030, 150], g_gov: [1030, 350], g_person: [1030, 550] } },
+  local: { W: 1240, H: 880, C: [470, 440], P: {
+    brighten: [130, 440],
+    ava: [790, 70], cita: [790, 255], ate: [790, 440], maximus: [790, 625], aher: [790, 810],
+    rizaSide: [130, 700], takaful: [1120, 255], kenda: [1120, 440], yomart: [1120, 625], k3: [1120, 810] } },
+  domestic: { W: 1200, H: 680, C: [640, 340], P: {
+    brighten: [150, 90], korusing: [150, 215], cheonan: [150, 340], pohang: [150, 465], kotra: [150, 590],
+    ate: [1050, 340] } },
+  item: { W: 1300, H: 860, C: [650, 90], P: {
+    brighten: [140, 90], korusing: [380, 90], cita: [930, 90], kenda: [1170, 90],
+    lms: [140, 340], park: [380, 340], led: [620, 340], ivm: [880, 340], glo: [1140, 340],
+    pef: [380, 560], storage: [620, 560], hanbok: [880, 560], glass: [1140, 560], bandros: [1170, 770],
+    yomart: [140, 770], k3: [380, 770], sensor: [900, 770] } },
+  gov: { W: 1240, H: 820, C: [520, 410], P: {
+    kemendes: [880, 70], kiip: [880, 240], bandung: [880, 410], museum: [880, 580], polban: [880, 750],
+    itb: [1130, 155], upi: [1130, 325], polri: [1130, 495], kotra: [1130, 665],
+    cita: [150, 410] } },
+  person: { W: 1240, H: 800, C: [620, 400], P: {
+    ceo: [160, 80], groot: [160, 240], afi: [160, 400], reval: [160, 560], hyejin: [160, 720],
+    rayyan: [1080, 80], choi: [1080, 208], lee: [1080, 336], riza: [1080, 464], nano: [1080, 592], ahmad: [1080, 720] } }
+};
+function layoutFor(layer){
+  var D = LAY[layer], v = visible(layer), pos = {};
+  v.ids.forEach(function(id){
+    var c = id === "onnamu" && D.C ? D.C : D.P[id];
+    if (!c) return;
+    var w = id === "onnamu" ? 200 : NW, h = id === "onnamu" ? 80 : NH;
+    pos[id] = { x: c[0] - w/2, y: c[1] - h/2, w: w, h: h, cx: c[0], cy: c[1] };
+  });
+  return { pos: pos, W: D.W, H: D.H, ids: v.ids, edges: v.edges };
+}
+function rectsOverlap(a, b, m){ m = m || 0; return a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y; }
+function segHitsRect(p, q, r, m){
+  m = m || 0; var x0 = r.x - m, y0 = r.y - m, x1 = r.x + r.w + m, y1 = r.y + r.h + m;
+  var dx = q.x - p.x, dy = q.y - p.y, t0 = 0, t1 = 1;
+  var pp = [-dx, dx, -dy, dy], qq = [p.x - x0, x1 - p.x, p.y - y0, y1 - p.y];
+  for (var i=0;i<4;i++){
+    if (pp[i] === 0) { if (qq[i] < 0) return false; }
+    else { var t = qq[i]/pp[i]; if (pp[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; } }
+  }
+  return t1 - t0 > 0.001;
+}
+function borderPoint(n, toward){
+  var dx = toward.x - n.cx, dy = toward.y - n.cy;
+  if (dx === 0 && dy === 0) return {x:n.cx, y:n.cy};
+  var sx = dx !== 0 ? (n.w/2) / Math.abs(dx) : Infinity, sy = dy !== 0 ? (n.h/2) / Math.abs(dy) : Infinity;
+  var s = Math.min(sx, sy);
+  return { x: n.cx + dx*s, y: n.cy + dy*s };
+}
+function textW(s, size){ var w = 0; for (var i=0;i<s.length;i++){ var c = s.charCodeAt(i); w += c > 0x2E80 ? size : size*0.56; } return w; }
+function sidePoint(n, side, off){ off = off || 0; return { x: side < 0 ? n.x : n.x + n.w, y: n.cy + off }; }
+
+function routeEdge(e, pos, W, H, nodes){
+  var a = pos[e.from], b = pos[e.to];
+  var others = nodes.filter(function(n){ return n !== a && n !== b; });
+  function clear(segs){ return !segs.some(function(s){ return others.some(function(n){ return segHitsRect(s[0], s[1], n, 2); }); }); }
+  // straight
+  var p = borderPoint(a, {x:b.cx, y:b.cy}), q = borderPoint(b, {x:a.cx, y:a.cy});
+  if (clear([[p,q]])) return { pts: [p, q] };
+  var cands = [];
+  [-1, 1].forEach(function(sa){ [-1, 1].forEach(function(sb){
+    [-16, 0, 16].forEach(function(oa){ [-16, 0, 16].forEach(function(ob){
+      var pa = sidePoint(a, sa, oa), pb = sidePoint(b, sb, ob);
+      var xa = pa.x + sa*26, xb = pb.x + sb*26;
+      [xa, xb, (xa+xb)/2].forEach(function(gx){
+        cands.push([pa, {x:gx, y:pa.y}, {x:gx, y:pb.y}, pb]);
+      });
+      // via top or bottom band
+      [14, H - 14, 30, H - 30].forEach(function(by){
+        cands.push([pa, {x:xa, y:pa.y}, {x:xa, y:by}, {x:xb, y:by}, {x:xb, y:pb.y}, pb]);
+      });
+    }); });
+  }); });
+  var best = null, bestLen = Infinity;
+  cands.forEach(function(pts){
+    var segs = []; for (var i=0;i<pts.length-1;i++) segs.push([pts[i], pts[i+1]]);
+    if (!clear(segs)) return;
+    var len = 0; segs.forEach(function(s){ len += Math.abs(s[0].x-s[1].x) + Math.abs(s[0].y-s[1].y); });
+    if (len < bestLen) { bestLen = len; best = pts; }
+  });
+  if (best) return { pts: best };
+  return { pts: [p, q], fail: true };
+}
+function pathOf(pts){
+  var d = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+  for (var i=1;i<pts.length;i++) d += ' L' + pts[i].x.toFixed(1) + ' ' + pts[i].y.toFixed(1);
+  return d;
+}
+function pointAlong(pts, t){
+  var lens = [], total = 0;
+  for (var i=0;i<pts.length-1;i++){ var l = Math.hypot(pts[i+1].x-pts[i].x, pts[i+1].y-pts[i].y); lens.push(l); total += l; }
+  var target = total * t;
+  for (var j=0;j<lens.length;j++){
+    if (target <= lens[j] || j === lens.length-1) {
+      var f = lens[j] ? target / lens[j] : 0;
+      return { x: pts[j].x + (pts[j+1].x-pts[j].x)*f, y: pts[j].y + (pts[j+1].y-pts[j].y)*f, horiz: Math.abs(pts[j+1].y-pts[j].y) < 1 };
+    }
+    target -= lens[j];
+  }
+}
+
+function renderSVG(layer, selected){
+  var L = layoutFor(layer), pos = L.pos;
+  var related = {};
+  if (selected) { related[selected] = 1; L.edges.forEach(function(e){ if (e.from===selected || e.to===selected) { related[e.from]=1; related[e.to]=1; } }); }
+  var nodes = Object.keys(pos).map(function(id){ return pos[id]; });
+  var svg = [];
+  svg.push('<svg viewBox="0 0 ' + L.W + ' ' + L.H + '" role="img" aria-label="온나무 인도네시아 진출 관계도" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, NanumGothic, sans-serif">');
+  var draws = [];
+  L.edges.forEach(function(e){
+    if (!pos[e.from] || !pos[e.to]) return;
+    var r = routeEdge(e, pos, L.W, L.H, nodes);
+    draws.push({ e: e, pts: r.pts, fail: r.fail });
+  });
+  draws.forEach(function(d){
+    var e = d.e; var dim = selected && !(e.from===selected || e.to===selected);
+    svg.push('<g class="edge' + (e.dashed ? ' dashed' : '') + (dim ? ' dim' : '') + '" data-from="' + e.from + '" data-to="' + e.to + '"' + (d.fail ? ' data-fail="1"' : '') + '><path d="' + pathOf(d.pts) + '"/></g>');
+  });
+  var placed = [];
+  // label longer edges first? place in order, try candidates
+  draws.forEach(function(d){
+    var e = d.e; var dim = selected && !(e.from===selected || e.to===selected);
+    var tw = textW(e.label, 12.5) + 12, th = 19, best = null;
+    var ts = [0.5, 0.62, 0.38, 0.72, 0.28, 0.8, 0.2];
+    outer:
+    for (var k=0;k<ts.length;k++){
+      var pt = pointAlong(d.pts, ts[k]);
+      var offs = pt.horiz ? [0, -14, 14, -28, 28] : [0, -15, 15, -30, 30];
+      for (var o=0;o<offs.length;o++){
+        var r = { x: pt.x - tw/2, y: pt.y + offs[o] - th/2, w: tw, h: th };
+        if (r.x < 2 || r.x + r.w > L.W - 2 || r.y < 2 || r.y + r.h > L.H - 2) continue;
+        if (nodes.some(function(n){ return rectsOverlap(r, n, 3); })) continue;
+        if (placed.some(function(n){ return rectsOverlap(r, n, 3); })) continue;
+        best = r; break outer;
+      }
+    }
+    if (!best) { var p0 = pointAlong(d.pts, 0.5); best = { x: p0.x - tw/2, y: p0.y - th/2, w: tw, h: th, fail: true }; }
+    placed.push(best);
+    svg.push('<g class="elabel' + (dim ? ' dim' : '') + '" data-label="' + esc(e.label) + '" data-from="' + e.from + '" data-to="' + e.to + '"' + (best.fail ? ' data-fail="1"' : '') + '><rect x="' + best.x.toFixed(1) + '" y="' + best.y.toFixed(1) + '" width="' + tw.toFixed(1) + '" height="' + th + '" rx="4"/><text x="' + (best.x + tw/2).toFixed(1) + '" y="' + (best.y + 13.5).toFixed(1) + '" text-anchor="middle">' + esc(e.label) + '</text></g>');
+  });
+  Object.keys(pos).forEach(function(id){
+    var p = pos[id], f = info(id), isC = id === "onnamu";
+    var dim = selected && !related[id];
+    var cls = "node" + (isC ? " center" : "") + (f.isGroup ? " grp" : "") + (selected === id ? " sel" : "") + (dim ? " dim" : "");
+    var g = f.group;
+    svg.push('<g class="' + cls + '" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(f.label) + '" style="--gc:var(--' + g + ');--gl:var(--' + g + '-l)">');
+    svg.push('<rect class="box" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="12"/>');
+    if (!isC) svg.push('<rect x="' + (p.x+1) + '" y="' + (p.y+12) + '" width="5" height="' + (p.h-24) + '" rx="2.5" fill="var(--' + g + ')"/>');
+    var cx = p.cx;
+    if (f.detail) {
+      svg.push('<text class="t" x="' + cx + '" y="' + (p.cy - 3) + '" text-anchor="middle">' + esc(f.label) + '</text>');
+      svg.push('<text class="d" x="' + cx + '" y="' + (p.cy + 17) + '" text-anchor="middle">' + esc(f.detail) + '</text>');
+    } else {
+      svg.push('<text class="t" x="' + cx + '" y="' + (p.cy + 5) + '" text-anchor="middle">' + esc(f.label) + '</text>');
+    }
+    svg.push('</g>');
+  });
+  svg.push('</svg>');
+  return svg.join("");
+}
+
+/* ---------- mobile stacked map ---------- */
+function renderMobile(layer, selected){
+  var v = visible(layer);
+  var out = [];
+  var c = info("onnamu");
+  out.push('<button type="button" class="mcenter' + (selected==="onnamu" ? " sel" : "") + '" data-id="onnamu"><b>온나무</b><span>인도네시아 진출 중심</span></button>');
+  function relText(id){
+    var parts = [];
+    v.edges.forEach(function(e){
+      if (e.from === id && e.to !== id) parts.push('<em>' + esc(info(e.to).label) + (e.to === "onnamu" ? "" : "") + ' · </em>' + esc(e.label));
+      else if (e.to === id) parts.push('<em>' + esc(info(e.from).label) + ' · </em>' + esc(e.label));
+    });
+    return parts.join(' <span style="color:#B7C3CC">|</span> ');
+  }
+  function btn(id){
+    var f = info(id);
+    var r = relText(id);
+    return '<button type="button" class="mnode' + (selected===id ? " sel" : "") + '" data-id="' + id + '" style="--gc:var(--' + f.group + ')"><span class="mt">' + esc(f.label) + '</span>' + (f.detail ? '<span class="md">' + esc(f.detail) + '</span>' : '') + (r ? '<span class="mr">' + r + '</span>' : '') + '</button>';
+  }
+  if (layer === "all") {
+    GROUPS.forEach(function(g){
+      var f = info(g.id);
+      out.push('<details class="mgroup" open style="--gc:var(--' + g.group + ');--gl:var(--' + g.group + '-light)"><summary data-id="' + g.id + '"><span class="gt">' + esc(f.label) + '</span><span class="gc">' + esc(f.detail) + '</span><span class="chev">▶</span></summary><div class="mlist">');
+      NODES.filter(function(n){ return n.group === g.group; }).forEach(function(n){ out.push(btn(n.id)); });
+      out.push('<button type="button" class="mnode" data-open="' + g.group + '" style="--gc:var(--' + g.group + ');text-align:center;font-weight:600;color:var(--navy)">이 묶음의 관계도 보기 →</button>');
+      out.push('</div></details>');
+    });
+  } else {
+    var mem = v.ids.filter(function(id){ return id !== "onnamu" && NODE[id].group === layer; });
+    var extra = v.ids.filter(function(id){ return id !== "onnamu" && NODE[id].group !== layer; });
+    var gname = GROUPS.filter(function(g){ return g.group === layer; })[0];
+    out.push('<details class="mgroup" open style="--gc:var(--' + layer + ');--gl:var(--' + layer + '-light)"><summary><span class="gt">' + esc(gname.label) + '</span><span class="gc">' + mem.length + '</span></summary><div class="mlist">');
+    mem.forEach(function(id){ out.push(btn(id)); });
+    out.push('</div></details>');
+    if (extra.length) {
+      out.push('<details class="mgroup" open style="--gc:var(--slate);--gl:var(--slate-light)"><summary><span class="gt">함께 연결된 주체</span><span class="gc">' + extra.length + '</span></summary><div class="mlist">');
+      extra.forEach(function(id){ out.push(btn(id)); });
+      out.push('</div></details>');
+    }
+  }
+  return out.join("");
+}
+
+/* ---------- detail ---------- */
+function renderDetail(){
+  var el = document.getElementById("detail"), id = state.selected;
+  if (!id) {
+    el.innerHTML = '<span class="tag">안내</span><h3>항목을 선택해 주세요</h3><p class="hint">관계도의 노드를 누르면 설명과 연결된 관계가 여기에 표시됩니다.</p><h4>현재 보기</h4><p class="hint">' + esc(LAYERS.filter(function(l){return l.value===state.layer;})[0].label) + ' · 노드 ' + visible(state.layer).ids.length + '개, 관계 ' + visible(state.layer).edges.length + '개</p>';
+    return;
+  }
+  var f = info(id);
+  var h = '<span class="tag" style="--c:var(--' + f.group + ')">' + esc(GLABEL[f.group]) + '</span><h3>' + esc(f.label) + '</h3>';
+  if (f.detail) h += '<p class="sub">' + esc(f.detail) + '</p>';
+  if (f.isGroup) {
+    h += '<p class="note">' + esc(f.label) + ' 묶음입니다. 해당 층을 고르면 개별 주체와 관계 이름이 펼쳐집니다.</p>';
+    h += '<button type="button" class="open" data-open="' + f.group + '">이 묶음 펼쳐 보기</button>';
+    var lst = NODES.filter(function(n){ return n.group === f.group; });
+    h += '<h4>포함된 주체</h4><ul>' + lst.map(function(n){ return '<li><button type="button" data-goto="' + n.id + '" data-layer="' + f.group + '">' + esc(n.label) + '</button></li>'; }).join("") + '</ul>';
+  } else {
+    h += '<p class="note">' + mark(f.note) + '</p>';
+    var rels = EDGES.filter(function(e){ return (e.from === id || e.to === id) && e.layers.indexOf("all") < 0; });
+    var seen = {};
+    var items = [];
+    rels.forEach(function(e){
+      var other = e.from === id ? e.to : e.from; var key = other + "|" + e.label; if (seen[key]) return; seen[key] = 1;
+      items.push('<li><button type="button" data-goto="' + other + '" data-layer="' + e.layers[0] + '"><span class="rel">' + esc(e.label) + '</span> · ' + esc(info(other).label) + (e.dashed ? ' <span style="color:#8A4F08">(협의·검토)</span>' : '') + '</button></li>');
+    });
+    if (items.length) h += '<h4>연결된 관계</h4><ul>' + items.join("") + '</ul>';
+  }
+  el.innerHTML = h;
+}
+
+function render(){
+  document.querySelectorAll("#filters button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.layer === state.layer ? "true" : "false"); });
+  document.getElementById("diagram").innerHTML = renderSVG(state.layer, state.selected);
+  document.getElementById("mobilemap").innerHTML = renderMobile(state.layer, state.selected);
+  renderDetail();
+}
+function select(id){ state.selected = (state.selected === id) ? null : id; render(); }
+function setLayer(l){ state.layer = l; state.selected = null; render(); }
+
+/* ---------- static sections ---------- */
+function statusPill(s){
+  var cls = /^확정/.test(s) || /자체/.test(s) || /진행/.test(s) ? "ok" : (/협의/.test(s) ? "talk" : "review");
+  return '<span class="pill ' + cls + '">' + esc(s) + '</span>';
+}
+function buildStatic(){
+  var counts = {}; ["local","domestic","item","gov","person"].forEach(function(g){ counts[g] = NODES.filter(function(n){ return n.group===g; }).length; });
+  var st = [["중심","온나무","navy"],["현지 파트너", counts.local + "곳","local"],["국내 파트너·기관", counts.domestic + "곳","domestic"],["아이템", counts.item + "개","item"],["정부·기관 · 주요 인물", counts.gov + "곳 · " + counts.person + "명","gov"]];
+  document.getElementById("stats").innerHTML = st.map(function(s){ return '<div class="stat" style="--c:var(--' + s[2] + ')"><b>' + esc(s[1]) + '</b><span>' + esc(s[0]) + '</span></div>'; }).join("");
+  document.getElementById("filters").innerHTML = LAYERS.map(function(l){ return '<button type="button" data-layer="' + l.value + '" aria-pressed="false">' + l.label + '</button>'; }).join("");
+  document.getElementById("colorlegend").innerHTML = [["local","현지 파트너"],["domestic","국내 파트너"],["item","협력사 아이템"],["gov","정부·기관"],["person","주요 인물"]].map(function(x){ return '<span><span class="sw" style="background:var(--' + x[0] + ')"></span>' + x[1] + '</span>'; }).join("");
+
+  function table(el, cols, rows, statusIdx){
+    var h = '<thead><tr>' + cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>';
+    rows.forEach(function(r){ h += '<tr>' + r.map(function(c, i){ return '<td' + (i===0?' class="nw"':'') + '>' + (i===statusIdx ? statusPill(c) : mark(c)) + '</td>'; }).join("") + '</tr>'; });
+    document.getElementById(el).innerHTML = h + '</tbody>';
+  }
+  var RC = ["주체","구분","관계·역할","연결 아이템","상태","출처"];
+  table("reltable", RC, REL_ROWS, 4);
+  document.getElementById("relcards").innerHTML = REL_ROWS.map(function(r){
+    return '<div class="rcard"><div class="top"><div><div class="name">' + esc(r[0]) + '</div><div class="kind">' + esc(r[1]) + '</div></div>' + statusPill(r[4]) + '</div><dl><dt>관계·역할</dt><dd>' + mark(r[2]) + '</dd><dt>연결 아이템</dt><dd>' + esc(r[3]) + '</dd><dt>출처</dt><dd>' + esc(r[5]) + '</dd></dl></div>';
+  }).join("");
+  var IC = ["아이템","보유·제안 주체","목표 채널","상태"];
+  table("itemtable", IC, ITEM_ROWS, 3);
+  document.getElementById("itemcards").innerHTML = ITEM_ROWS.map(function(r){
+    return '<div class="rcard" style="--c:var(--item)"><div class="top"><div class="name">' + esc(r[0]) + '</div>' + statusPill(r[3]) + '</div><dl><dt>보유·제안</dt><dd>' + esc(r[1]) + '</dd><dt>목표 채널</dt><dd>' + esc(r[2]) + '</dd></dl></div>';
+  }).join("");
+  document.getElementById("checklist").innerHTML = CHECKS.map(function(c){ return '<li><b>' + esc(c[0]) + '</b>' + (c[1] ? '<span>' + esc(c[1]) + '</span>' : '') + '</li>'; }).join("");
+}
+
+document.addEventListener("click", function(ev){
+  var t = ev.target.closest("button, [data-id], summary");
+  if (!t) return;
+  if (t.matches("#filters button")) { setLayer(t.dataset.layer); return; }
+  if (t.dataset.open) { state.layer = t.dataset.open; state.selected = null; render(); document.getElementById("map").scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  if (t.dataset.goto) { var keep = t.dataset.goto; if (t.dataset.layer && state.layer !== t.dataset.layer) state.layer = t.dataset.layer; state.selected = keep; render(); return; }
+  if (t.tagName === "SUMMARY") { return; }
+  var host = t.closest("[data-id]");
+  if (host && (host.closest("#diagram") || host.closest("#mobilemap"))) select(host.dataset.id);
+});
+document.addEventListener("keydown", function(ev){
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches("svg .node")) { ev.preventDefault(); select(ev.target.dataset.id); }
+});
+buildStatic();
+render();
+window.__eco = { state: state, layoutFor: layoutFor, setLayer: setLayer };
+})();
+</script>
+</body>
+</html>

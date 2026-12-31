@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>온나무 인도네시아 진출 관계도</title>
+<title>온나무 인도네시아 진출 관계도 v2</title>
 <style>
 :root{
   --navy:#0F2537; --navy-mid:#17364F; --ink:#1C2733; --muted:#526373; --line:#D6E0E8; --bg:#F5F8FA; --white:#fff;
@@ -74,7 +74,7 @@ td.nw{white-space:nowrap;font-weight:600;color:var(--navy)}
 .chk li b{color:var(--navy)}
 .chk li span{display:block;color:var(--muted);font-size:13.5px}
 footer{margin-top:32px;color:var(--muted);font-size:13px;text-align:center}
-.confirm{color:#8A4F08;font-weight:600}
+.confirm{color:#8A4F08;font-weight:600;white-space:nowrap}
 
 /* SVG */
 svg .edge line, svg .edge path{stroke:#7C8D9B;stroke-width:1.6;fill:none}
@@ -117,7 +117,7 @@ svg .node.grp text.t{font-size:16px}
   .stats .stat:first-child{grid-column:1 / -1}
   .card{padding:12px}
   .legend{margin-left:0}
-  .filters{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+  .filters{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
   .filters button{min-width:0;padding:6px 8px}
   .tablewrap{display:none}
   .cards{display:grid;gap:10px}
@@ -161,6 +161,35 @@ svg .node.grp text.t{font-size:16px}
   tr{break-inside:avoid}
   header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* v2 strategy */
+.draft{display:inline-block;font-size:13px;font-weight:600;color:#8A4F08;background:var(--amber-light);border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:6px}
+.linkbtn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:9px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;min-height:38px;margin-left:4px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-bottom:16px}
+.fstep{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;background:#FBFCFD}
+.fstep b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+.fstep span{display:block;color:var(--muted);font-size:13.5px}
+.farrow{align-self:center;font-size:24px;color:var(--steel);font-weight:700}
+.fcycle{grid-column:1 / -1;text-align:center;color:var(--emerald);font-weight:600;font-size:14px;background:var(--emerald-light);border-radius:10px;padding:6px 10px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.sbox h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
+.sbox p{margin:0;font-size:14px}
+.sdl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:14px}
+.sdl dt{color:var(--muted);white-space:nowrap}
+.sdl dd{margin:0}
+.sul{margin:0;padding-left:18px;font-size:14px}
+.filters button[data-layer="strategy"]{color:#8A4F08}
+.filters button[data-layer="strategy"][aria-pressed="true"]{background:#8A4F08;color:#fff}
+@media (max-width:1023px){ .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:767px){
+  .sgrid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .farrow{justify-self:center;transform:rotate(90deg)}
+  .sdl{grid-template-columns:1fr;gap:0 0}
+  .sdl dd{margin-bottom:6px}
+  .filters{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
 <body>
@@ -171,7 +200,7 @@ svg .node.grp text.t{font-size:16px}
       <h1>온나무 인도네시아 진출 관계도</h1>
       <p>온나무를 중심에 두고 현지 파트너, 국내 파트너, 협력사 아이템(상품·서비스), 정부·기관, 주요 인물의 관계를 한 장에서 봅니다.</p>
     </div>
-    <div class="meta">기준일 2026-12-30<br>내부 검토용 초안</div>
+    <div class="meta">기준일 2026-12-31 · v2<br>내부 검토용 초안</div>
   </header>
   <div class="stats" id="stats"></div>
 
@@ -197,6 +226,45 @@ svg .node.grp text.t{font-size:16px}
     </div>
   </section>
 
+
+  <section id="strategy">
+    <h2>한-인니 콘텐츠 산업 생태계 신전략 <span class="draft">계획서(안) · 2026-12-31</span></h2>
+    <p class="caption">2026-12-31 「한-인니 콘텐츠 산업 생태계 신전략 프로젝트 계획서(안)」 기준입니다. 계획서 자체가 초안(안)이므로 아래 내용은 모두 <b>계획(안)</b> 또는 <b>협의 필요</b> 상태이며 확정된 사항이 아닙니다. <button type="button" class="linkbtn" data-open="strategy">관계도에서 신전략만 보기 →</button></p>
+    <div class="card">
+      <div class="flow" aria-label="제작, 선판매·유통, 체험의 선순환">
+        <div class="fstep" style="--c:var(--domestic)"><b>① 제작</b><span>한-인니 콘텐츠 제작사 설립(예정) · 콘텐츠 제작</span></div>
+        <div class="farrow" aria-hidden="true">→</div>
+        <div class="fstep" style="--c:var(--local)"><b>② 선판매·유통</b><span>Vidio 등 인도네시아 OTT 선판매 · 제작비 일부 조기 확보, 투자 위험 완화</span></div>
+        <div class="farrow" aria-hidden="true">→</div>
+        <div class="fstep" style="--c:var(--item)"><b>③ 체험</b><span>체험복합문화시설 · 반둥 수마레콘(ITB 부지), 사와르나 또는 유사 관광지역</span></div>
+        <div class="fcycle">↺ 제작·유통·체험이 서로를 강화하는 선순환</div>
+      </div>
+      <div class="sgrid">
+        <div class="sbox"><h3>목적</h3><p>한국의 콘텐츠 제작 역량과 인도네시아의 문화자원·시장을 결합하여, 제작·유통·체험이 선순환하는 콘텐츠 산업 생태계를 구축합니다.</p></div>
+        <div class="sbox"><h3>추진체계</h3>
+          <dl class="sdl">
+            <dt>공동창립자</dt><dd>이석민, 김현희, Riza Lesmana Wazdi 등 <span class="confirm">[확인 필요]</span></dd>
+            <dt>총괄기획·자문 리더</dt><dd>김현희 교수</dd>
+            <dt>덱스터 스튜디오</dt><dd>‘경주 플래시백 계림’형 체험복합문화시설 사업 담당</dd>
+            <dt>반둥공대(ITB)</dt><dd>부지 임대 등 제공, 수익의 일정 비율을 배분 또는 기부로 수령</dd>
+            <dt>KIIP</dt><dd>수익의 일정 비율 배분</dd>
+          </dl></div>
+        <div class="sbox"><h3>사업지 (체험복합문화시설)</h3>
+          <dl class="sdl">
+            <dt>제1 사업지</dt><dd>반둥 수마레콘 일대 · ITB가 부지 임대 등 제공</dd>
+            <dt>제2 사업지</dt><dd>사와르나 또는 유사 관광지역</dd>
+          </dl></div>
+        <div class="sbox"><h3>제1호 세부프로젝트</h3><ul class="sul"><li>한-인니 콘텐츠 제작사를 설립하고, 인도네시아 OTT ‘Vidio’ 등에 선판매하는 콘텐츠를 제작합니다.</li><li>선판매로 제작비 일부를 조기에 확보하고 투자 위험을 낮춥니다.</li></ul></div>
+        <div class="sbox"><h3>필수 선행과제</h3><ul class="sul"><li>ITB 디자인학부(Faculty of Art and Design)와 MoU 체결</li><li>ITB DHKT(구 DKST) Hary 처장과 사전 협의</li></ul></div>
+        <div class="sbox"><h3>투자 및 재원</h3>
+          <dl class="sdl">
+            <dt>한국 측</dt><dd>투자자 섭외 가능</dd>
+            <dt>인도네시아 측</dt><dd>원래 계획된 매칭펀드 등의 확정 및 추진 필요 <span class="confirm">[확인 필요]</span></dd>
+          </dl></div>
+      </div>
+    </div>
+  </section>
+
   <section id="relations">
     <h2>관계 목록</h2>
     <p class="caption">주체별 구분, 관계·역할, 연결 아이템, 상태와 출처입니다.</p>
@@ -217,7 +285,7 @@ svg .node.grp text.t{font-size:16px}
     <div class="chk"><ol id="checklist"></ol></div>
   </section>
 
-  <footer>주식회사 온나무 · 인도네시아 진출 관계도 · 2026-12-30 초안 · 연락처와 대외비 자료는 포함하지 않았습니다.</footer>
+  <footer>주식회사 온나무 · 인도네시아 진출 관계도 · 2026-12-31 v2 초안 · 연락처와 대외비 자료는 포함하지 않았습니다.</footer>
 </div>
 <script>
 var NODES = [
@@ -253,15 +321,15 @@ var NODES = [
   { id: "sensor", label: "IoT 센서", detail: "KENDA Research", group: "item", note: "통합 농산업 자료의 토양·기상 센서. 창고·콜드체인용 센서 제공 여부는 [확인 필요]." },
 
   { id: "kemendes", label: "마을·낙후지역개발부", detail: "IFSIV · 마을 협력", group: "gov", note: "스마트 스토리지·마을 협력 관할 부처. IFSIV 조달 방식은 [확인 필요]." },
-  { id: "kiip", label: "KIIP", detail: "한-인니 혁신 파트너스", group: "gov", note: "KIIP 2027. A등급 4건: 헤리티지 XR 버스, 스마트 스토리지, 천안시 및 소재기업, K3마트 유통. 온나무의 KIIP 내 역할은 [확인 필요]." },
+  { id: "kiip", label: "KIIP", detail: "한-인니 혁신 파트너스", group: "gov", note: "KIIP 2027. A등급 4건: 헤리티지 XR 버스, 스마트 스토리지, 천안시 및 소재기업, K3마트 유통. 온나무의 KIIP 내 역할은 [확인 필요]. 신전략 계획서(안, 2026-12-31): 수익의 일정 비율을 배분받는 주체로 적혀 있습니다(계획(안)). 비율은 [확인 필요]." },
   { id: "bandung", label: "반둥시청·관광문화청", detail: "Bandros · KIIP", group: "gov", note: "반둥 코리아 파빌리온 제안, Bandros 몰입형 버스 파일럿 논의 대상." },
   { id: "museum", label: "인도네시아박물관협회", detail: "VR360 미팅 예정", group: "gov", note: "2027년 1월 Cita Lintas가 VR360 박물관 묶음 상품 미팅 예정." },
   { id: "polban", label: "POLBAN", detail: "스마트 스토리지 조건", group: "gov", note: "스마트 스토리지는 POLBAN과 함께해야 한다는 조건이 언급됨. 공식 근거·MOU는 [확인 필요]." },
-  { id: "itb", label: "ITB", detail: "창고·디지털 트윈", group: "gov", note: "스마트 창고·콜드체인 공동, Bandros 반둥 디지털 트윈 공동 개발 후보. MOU 여부는 [확인 필요]." },
+  { id: "itb", label: "ITB", detail: "부지 제공(안) · 디지털 트윈", group: "gov", note: "스마트 창고·콜드체인 공동, Bandros 반둥 디지털 트윈 공동 개발 후보. MOU 여부는 [확인 필요]. 신전략 계획서(안, 2026-12-31): 체험복합문화시설 부지를 임대 등으로 제공하고, 수익의 일정 비율을 배분 또는 기부로 수령하는 것으로 적혀 있습니다(계획(안))." },
   { id: "upi", label: "UPI", detail: "KIIP 세미나 · 디지털 트윈", group: "gov", note: "12/21 KIIP 미니세미나 주최. Bandros 디지털 트윈 공동 개발 후보." },
   { id: "polri", label: "인도네시아 경찰청", detail: "스마트 글라스 제안 대상", group: "gov", note: "스마트 글라스·시큐리티 제안 대상. 첫 접촉 창구는 [확인 필요]." },
 
-  { id: "ceo", label: "이석민", detail: "대표이사 · KIIP 공동의장", group: "person", note: "온나무 대표이사. 반둥 거주, Project IVM 총괄, KIIP 공동의장." },
+  { id: "ceo", label: "이석민", detail: "대표이사 · 신전략 공동창립(안)", group: "person", note: "온나무 대표이사. 반둥 거주, Project IVM 총괄, KIIP 공동의장. 신전략 계획서(안, 2026-12-31): 공동창립자(Co-founder)로 적혀 있습니다(계획(안))." },
   { id: "groot", label: "오인희", detail: "기획·자료 검토", group: "person", note: "groot5. Project IVM 기획·자료 검토, 제안서 검토." },
   { id: "afi", label: "Adinda Afi", detail: "일정 관리·조정", group: "person", note: "전체 스케줄 관리·조정. Cita Lintas·최경희 교수 회의록 작성." },
   { id: "reval", label: "Reval", detail: "개발 · 가상박물관", group: "person", note: "개발, 가상박물관 초안·목업 제작." },
@@ -269,9 +337,24 @@ var NODES = [
   { id: "rayyan", label: "Rayyan", detail: "IVM 콘텐츠 협업", group: "person", note: "Project IVM 콘텐츠(FOES, metadwipa) 협업. 현재 역할은 [확인 필요]." },
   { id: "choi", label: "최경희 교수", detail: "2월부터 KIIP 자문", group: "person", note: "2월부터 KIIP 자문위원. 사와르나 협력 조율, 스마트 창고·칠레곤 논의." },
   { id: "lee", label: "이유경 교수", detail: "천안–반둥 조율", group: "person", note: "백석문화대. 천안시 대표단 방문 준비 조율 대상. 12/21 Maranatha 방문." },
-  { id: "riza", label: "Riza Lesmana Wazdi", detail: "사와르나·숨바와 현지 파트너", group: "person", note: "사와르나·숨바와 신도시 현지 파트너. PT. Dragon Fly Century Group Indonesia CEO. 12/27 SRG 창고증권과 사와르나 파일럿 제안." },
+  { id: "riza", label: "Riza Lesmana Wazdi", detail: "현지 파트너·공동창립(안)", group: "person", note: "사와르나·숨바와 신도시 현지 파트너. PT. Dragon Fly Century Group Indonesia CEO. 12/27 SRG 창고증권과 사와르나 파일럿 제안. 신전략 계획서(안, 2026-12-31): 공동창립자(Co-founder)로 적혀 있습니다(계획(안))." },
   { id: "nano", label: "Nano Sarjono", detail: "사와르나 파트너", group: "person", note: "Riza의 사와르나 파트너. 법인 설립. PT Parama Laga Energi 대표, KADIN 서자바 직업훈련 위원회." },
   { id: "ahmad", label: "Ahmad Riza Patria", detail: "마을부 차관", group: "person", note: "마을·낙후지역개발부 차관. 대표가 면담한 마을 협력 참고 인물." },
+
+  // v2: 한-인니 콘텐츠 산업 생태계 신전략 계획서(안) 2026-12-31
+  { id: "vidio", label: "Vidio", detail: "인니 OTT · 선판매 채널(안)", group: "local", note: "인도네시아 OTT. 신전략 계획서(안)에서 한-인니 콘텐츠 제작사가 만든 콘텐츠를 선판매할 대상으로 적혀 있습니다(계획(안)). 실제 접촉 여부는 [확인 필요]." },
+  { id: "prodco", label: "한-인니 콘텐츠 제작사", detail: "제1호 세부프로젝트 · 설립 예정", group: "local", note: "신전략 계획서(안)의 제1호 세부프로젝트. 한-인니 콘텐츠 제작사를 설립하고, 인도네시아 OTT Vidio 등에 선판매하는 콘텐츠를 제작합니다. 선판매로 제작비 일부를 조기에 확보하고 투자 위험을 낮추는 것이 목적입니다(계획(안)). 설립 주체·지분은 [확인 필요]." },
+  { id: "summarecon", label: "반둥 수마레콘 일대", detail: "제1 사업지 · ITB 부지(안)", group: "local", note: "체험복합문화시설 제1 사업지. ITB가 부지를 임대 등으로 제공하는 것으로 계획서(안)에 적혀 있습니다(계획(안))." },
+  { id: "sawarna", label: "사와르나", detail: "제2 사업지 후보(안)", group: "local", note: "체험복합문화시설 제2 사업지 후보. 계획서(안)는 '사와르나 또는 유사 관광지역'으로 적고 있습니다(계획(안)). 기존 관계도의 Riza Lesmana Wazdi, Nano Sarjono, 리자 씨 측과 연결되는 지역입니다." },
+
+  { id: "dexter", label: "덱스터 스튜디오", detail: "체험복합문화시설 사업 담당(안)", group: "domestic", note: "신전략 계획서(안)에서 '경주 플래시백 계림'형 체험복합문화시설 사업을 담당하는 것으로 적혀 있습니다(계획(안)). 참여 확정 여부는 [확인 필요]." },
+
+  { id: "complex", label: "체험복합문화시설", detail: "경주 플래시백 계림형(안)", group: "item", note: "신전략 계획서(안)의 체험복합문화시설. '경주 플래시백 계림'형으로, 덱스터 스튜디오가 사업을 담당합니다. 사업지는 반둥 수마레콘 일대(ITB 부지)와 사와르나 또는 유사 관광지역입니다(계획(안))." },
+
+  { id: "itbfad", label: "ITB 디자인학부", detail: "MoU 체결 예정(안)", group: "gov", note: "ITB Faculty of Art and Design. 신전략 계획서(안)의 필수 선행과제로 MoU 체결이 적혀 있습니다(계획(안)). 체결 여부는 [확인 필요]." },
+
+  { id: "kimhh", label: "김현희 교수", detail: "총괄기획·자문 리더(안)", group: "person", note: "신전략 계획서(안)에서 공동창립자(Co-founder)이자 총괄기획·자문 리더로 적혀 있습니다(계획(안)). 소속은 계획서에 없어 [확인 필요]." },
+  { id: "hary", label: "Hary 처장", detail: "ITB DHKT(구 DKST) · 사전 협의", group: "person", note: "ITB DHKT(구 DKST) 처장. 신전략 계획서(안)의 필수 선행과제로 사전 협의 대상입니다(협의 필요)." },
 ];
 
 var EDGES = [
@@ -339,6 +422,26 @@ var EDGES = [
   { from: "nano", to: "riza", label: "사와르나 파트너", dashed: true, layers: ["person"] },
   { from: "ceo", to: "ahmad", label: "면담", layers: ["person"] },
   { from: "ceo", to: "riza", label: "협의", dashed: true, layers: ["person"] },
+
+  // v2 신전략 (계획서안) — 모두 계획(안)·협의 필요로 점선
+  { from: "prodco", to: "vidio", label: "선판매(안)", dashed: true, layers: ["local", "strategy"] },
+  { from: "rizaSide", to: "sawarna", label: "신도시 개발 측", dashed: true, layers: ["local"] },
+  { from: "dexter", to: "onnamu", label: "신전략 협력(안)", dashed: true, layers: ["domestic"] },
+  { from: "dexter", to: "complex", label: "사업 담당(안)", dashed: true, layers: ["item", "strategy"] },
+  { from: "complex", to: "summarecon", label: "제1 사업지(안)", dashed: true, layers: ["item", "strategy"] },
+  { from: "complex", to: "sawarna", label: "제2 사업지(안)", dashed: true, layers: ["item", "strategy"] },
+  { from: "prodco", to: "complex", label: "제작→체험 연계(안)", dashed: true, layers: ["item", "strategy"] },
+  { from: "itb", to: "summarecon", label: "부지 임대 등 제공(안)", dashed: true, layers: ["gov", "strategy"] },
+  { from: "itb", to: "complex", label: "수익 배분·기부(안)", dashed: true, layers: ["gov", "strategy"] },
+  { from: "kiip", to: "complex", label: "수익 배분(안)", dashed: true, layers: ["gov", "strategy"] },
+  { from: "itbfad", to: "itb", label: "MoU 예정(안)", dashed: true, layers: ["gov", "strategy"] },
+  { from: "kimhh", to: "ceo", label: "공동창립(안)", dashed: true, layers: ["person", "strategy"] },
+  { from: "riza", to: "ceo", label: "공동창립(안)", dashed: true, layers: ["strategy"] },
+  { from: "kimhh", to: "prodco", label: "총괄기획·자문(안)", dashed: true, layers: ["strategy"] },
+  { from: "ceo", to: "prodco", label: "공동창립(안)", dashed: true, layers: ["strategy"] },
+  { from: "hary", to: "itb", label: "사전 협의 대상", dashed: true, layers: ["person", "strategy"] },
+  { from: "riza", to: "sawarna", label: "현지 파트너", dashed: true, layers: ["strategy"] },
+  { from: "ceo", to: "onnamu", label: "대표", layers: ["strategy"] },
 ];
 
 
@@ -359,14 +462,14 @@ var REL_ROWS = [
   ["K3MART", "유통 채널", "KIIP 12번 A등급. PEF 유통 후보. 접촉 여부 [확인 필요]", "PEF, 한국 소비재", "검토", "KIIP 허브, PEF 제안서"],
   ["리자 씨 측", "현지 개발 측", "사와르나 전략 파트너 요청, 칠레곤 신도시 대안. 차관과 동일인 [확인 필요]", "사와르나, 스마트 창고", "협의중", "최경희 교수 미팅 회의록"],
   ["마을·낙후지역개발부", "정부", "IFSIV·마을 단위 스마트 스토리지 관할", "소형 스마트 스토리지(검토)", "검토", "12/29 회의록, 현지 파트너 정리"],
-  ["KIIP", "협력 플랫폼", "17개 아이템 검토. 온나무 역할 [확인 필요]", "XR 버스, 스토리지, 천안, K3마트", "협의중", "KIIP 2027 허브"],
+  ["KIIP", "협력 플랫폼", "17개 아이템 검토. 온나무 역할 [확인 필요]. 신전략: 수익의 일정 비율 배분(계획(안)), 비율 [확인 필요]", "XR 버스, 스토리지, 천안, K3마트, 체험복합문화시설", "협의중 · 계획(안)", "KIIP 2027 허브, 신전략 계획서(안)"],
   ["반둥시청·관광문화청", "지자체", "Bandros 파일럿, KIIP 연계", "Bandros, IVM", "협의중", "Cita Lintas 회의록 초안"],
   ["인도네시아박물관협회", "기관", "2027년 1월 VR360 미팅 예정", "VR360 박물관", "검토", "Cita Lintas 회의록 초안"],
   ["POLBAN", "대학", "스마트 스토리지 협력 조건으로 언급. MOU [확인 필요]", "소형 스마트 스토리지(검토)", "검토", "소형 스마트 스토리지 허브"],
-  ["ITB", "대학", "스마트 창고 공동, Bandros 디지털 트윈. MOU [확인 필요]", "스마트 스토리지, Bandros", "검토", "최경희 교수 회의록, Cita 초안"],
+  ["ITB", "대학", "스마트 창고 공동, Bandros 디지털 트윈. MOU [확인 필요]. 신전략: 체험복합문화시설 부지 임대 등 제공, 수익 일정 비율 배분 또는 기부 수령(계획(안))", "스마트 스토리지, Bandros, 체험복합문화시설", "검토 · 계획(안)", "최경희 교수 회의록, Cita 초안, 신전략 계획서(안)"],
   ["UPI", "대학", "12/21 KIIP 미니세미나 주최. 디지털 트윈 후보", "KIIP, Bandros", "협의중", "현지 파트너 정리"],
   ["인도네시아 경찰청", "정부", "스마트 글라스 제안 대상. 첫 접촉 창구 [확인 필요]", "스마트 글라스", "검토", "12/29 오전 회의록, 현지 파트너 정리"],
-  ["이석민", "온나무", "대표이사. 현지 사업 총괄, KIIP 공동의장", "전체", "확정", "대표 노트"],
+  ["이석민", "온나무", "대표이사. 현지 사업 총괄, KIIP 공동의장. 신전략 공동창립자(계획(안))", "전체, 신전략", "확정 · 신전략 계획(안)", "대표 노트, 신전략 계획서(안)"],
   ["오인희", "온나무 팀", "기획·자료 검토", "IVM, PEF 제안서", "확정", "팀 역할"],
   ["Adinda Afi", "온나무 팀", "일정 관리·조정, 회의록 작성", "IVM, KIIP", "확정", "현지 파트너 정리"],
   ["Reval", "온나무 팀", "개발, 가상박물관 초안·목업", "Project IVM", "확정", "팀 역할"],
@@ -374,9 +477,18 @@ var REL_ROWS = [
   ["Rayyan", "협업", "IVM 콘텐츠(FOES) 협업. 현재 역할 [확인 필요]", "Project IVM", "협의중", "현지 파트너 정리"],
   ["최경희 교수", "자문", "2월부터 KIIP 자문위원. 사와르나 협력 조율", "KIIP, 스마트 창고", "협의중", "최경희 교수 미팅 회의록"],
   ["이유경 교수", "국내 교수", "천안시 대표단 준비 조율", "천안–반둥", "협의중", "Cita Lintas 회의록 초안"],
-  ["Riza Lesmana Wazdi", "현지 인물", "사와르나·숨바와 신도시 현지 파트너. SRG·사와르나 파일럿 제안", "사와르나 SEZ", "협의중", "Riza 대화 정리"],
+  ["Riza Lesmana Wazdi", "현지 인물", "사와르나·숨바와 신도시 현지 파트너. SRG·사와르나 파일럿 제안. 신전략 공동창립자(계획(안))", "사와르나 SEZ, 신전략", "협의중 · 계획(안)", "Riza 대화 정리, 신전략 계획서(안)"],
   ["Nano Sarjono", "현지 인물", "Riza의 사와르나 파트너. 법인 설립", "사와르나", "협의중", "Riza 대화 정리"],
   ["Ahmad Riza Patria", "정부 인물", "마을부 차관. 대표 면담. 마을 협력 참고", "마을 협력", "협의중", "소형 스마트 스토리지 허브, 현지 파트너 정리"],
+
+  ["김현희 교수", "공동창립·자문", "신전략 공동창립자이자 총괄기획·자문 리더. 소속 [확인 필요]", "신전략", "계획(안)", "신전략 계획서(안)"],
+  ["덱스터 스튜디오", "국내 파트너", "'경주 플래시백 계림'형 체험복합문화시설 사업 담당. 참여 확정 여부 [확인 필요]", "체험복합문화시설", "계획(안)", "신전략 계획서(안)"],
+  ["한-인니 콘텐츠 제작사", "현지(설립 예정)", "제1호 세부프로젝트. Vidio 등 OTT 선판매용 콘텐츠 제작. 설립 주체 [확인 필요]", "콘텐츠 제작·선판매", "계획(안)", "신전략 계획서(안)"],
+  ["Vidio", "현지 OTT", "선판매 대상 채널. 접촉 여부 [확인 필요]", "콘텐츠 선판매", "계획(안)", "신전략 계획서(안)"],
+  ["반둥 수마레콘 일대", "사업지", "체험복합문화시설 제1 사업지. ITB가 부지 임대 등 제공", "체험복합문화시설", "계획(안)", "신전략 계획서(안)"],
+  ["사와르나", "사업지", "체험복합문화시설 제2 사업지 후보(또는 유사 관광지역). Riza 측 현지 파트너와 연결", "체험복합문화시설", "계획(안)", "신전략 계획서(안), Riza 대화 정리"],
+  ["ITB 디자인학부", "대학", "필수 선행과제: MoU 체결", "체험복합문화시설", "계획(안)", "신전략 계획서(안)"],
+  ["Hary 처장", "ITB 인물", "ITB DHKT(구 DKST) 처장. 필수 선행과제: 사전 협의", "체험복합문화시설", "협의 필요", "신전략 계획서(안)"],
 ];
 
 var ITEM_ROWS = [
@@ -391,6 +503,9 @@ var ITEM_ROWS = [
   ["스마트 글라스", "온나무 제안 초안", "인도네시아 경찰청", "검토"],
   ["Bandros 몰입형 버스", "Cita Lintas 논의, 온나무 조율", "반둥 관광문화청", "협의중"],
   ["IoT 센서", "KENDA Research", "농산업·창고 연계 검토", "검토"],
+
+  ["체험복합문화시설", "덱스터 스튜디오 사업 담당(계획(안)), ITB 부지 제공(계획(안))", "반둥 수마레콘 일대(ITB 부지), 사와르나 또는 유사 관광지역", "계획(안)"],
+  ["한-인니 콘텐츠 제작·선판매", "한-인니 콘텐츠 제작사(설립 예정)", "Vidio 등 인도네시아 OTT 선판매", "계획(안)"],
 ];
 
 
@@ -409,7 +524,7 @@ var GROUPS = [
 var GLABEL = {center:"중심", local:"현지 파트너", domestic:"국내 파트너", item:"협력사 아이템", gov:"정부·기관", person:"주요 인물"};
 var LAYERS = [
   {value:"all", label:"전체"}, {value:"local", label:"현지"}, {value:"domestic", label:"국내"},
-  {value:"item", label:"아이템"}, {value:"gov", label:"기관"}, {value:"person", label:"인물"}
+  {value:"item", label:"아이템"}, {value:"gov", label:"기관"}, {value:"person", label:"인물"}, {value:"strategy", label:"신전략"}
 ];
 var CHECKS = [
   ["ATE의 구체 역할과 업종", "공동 제안 주체로만 확인됨"],
@@ -422,7 +537,16 @@ var CHECKS = [
   ["AVA 법인 설립 주체와 온나무 관계", ""],
   ["최경희 교수 회의록의 리자 씨와 마을부 차관이 동일인인지", ""],
   ["POLBAN·ITB 협력의 공식 근거와 MOU 여부", ""],
-  ["온나무의 KIIP 내 역할", ""]
+  ["온나무의 KIIP 내 역할", ""],
+  ["신전략 수익 배분 비율", "ITB(배분 또는 기부)와 KIIP의 비율이 계획서(안)에 없음"],
+  ["덱스터 스튜디오 참여 확정 여부", "계획서(안)에 사업 담당으로 적혀 있음"],
+  ["인도네시아 측 매칭펀드 규모·출처와 확정 여부", "원래 계획된 매칭펀드 등의 확정 및 추진 필요"],
+  ["Vidio 등 OTT와의 실제 접촉 여부", ""],
+  ["공동창립자 '등'에 포함되는 범위", "이석민, 김현희, Riza Lesmana Wazdi 외"],
+  ["김현희 교수의 소속", "계획서(안)에 없음"],
+  ["한-인니 콘텐츠 제작사의 설립 주체와 온나무의 역할", ""],
+  ["ITB 디자인학부 MoU 체결과 Hary 처장 사전 협의 진행 여부", "필수 선행과제"],
+  ["제2 사업지 확정(사와르나 또는 유사 관광지역)", ""]
 ];
 var NODE = {}; NODES.forEach(function(n){ NODE[n.id] = n; });
 var GROUP = {}; GROUPS.forEach(function(g){ GROUP[g.id] = g; });
@@ -437,10 +561,12 @@ function mark(s){ return esc(s).replace(/\[확인 필요\]/g, '<span class="conf
 var state = { layer:"all", selected:null };
 
 /* ---------- visible set ---------- */
+var STRAT = ["onnamu","ceo","kimhh","riza","hary","dexter","prodco","vidio","complex","summarecon","sawarna","itb","kiip","itbfad"];
 function visible(layer){
   var edges = EDGES.filter(function(e){ return e.layers.indexOf(layer) >= 0; });
   var ids = ["onnamu"];
-  if (layer === "all") GROUPS.forEach(function(g){ ids.push(g.id); });
+  if (layer === "strategy") { ids = STRAT.slice(); }
+  else if (layer === "all") GROUPS.forEach(function(g){ ids.push(g.id); });
   else {
     NODES.filter(function(n){ return n.group === layer; }).forEach(function(n){ ids.push(n.id); });
     edges.forEach(function(e){ if (ids.indexOf(e.from)<0) ids.push(e.from); if (ids.indexOf(e.to)<0) ids.push(e.to); });
@@ -458,22 +584,30 @@ var LAY = {
   local: { W: 1240, H: 880, C: [470, 440], P: {
     brighten: [130, 440],
     ava: [790, 70], cita: [790, 255], ate: [790, 440], maximus: [790, 625], aher: [790, 810],
-    rizaSide: [130, 700], takaful: [1120, 255], kenda: [1120, 440], yomart: [1120, 625], k3: [1120, 810] } },
+    rizaSide: [130, 700], takaful: [1120, 255], kenda: [1120, 440], yomart: [1120, 625], k3: [1120, 810],
+    vidio: [130, 70], prodco: [130, 250], summarecon: [460, 70], sawarna: [460, 810] } },
   domestic: { W: 1200, H: 680, C: [640, 340], P: {
     brighten: [150, 90], korusing: [150, 215], cheonan: [150, 340], pohang: [150, 465], kotra: [150, 590],
-    ate: [1050, 340] } },
-  item: { W: 1300, H: 860, C: [650, 90], P: {
+    ate: [1050, 340], dexter: [1050, 130] } },
+  item: { W: 1300, H: 1080, C: [650, 90], P: {
     brighten: [140, 90], korusing: [380, 90], cita: [930, 90], kenda: [1170, 90],
     lms: [140, 340], park: [380, 340], led: [620, 340], ivm: [880, 340], glo: [1140, 340],
     pef: [380, 560], storage: [620, 560], hanbok: [880, 560], glass: [1140, 560], bandros: [1170, 770],
-    yomart: [140, 770], k3: [380, 770], sensor: [900, 770] } },
-  gov: { W: 1240, H: 820, C: [520, 410], P: {
+    yomart: [140, 770], k3: [380, 770], sensor: [900, 770],
+    dexter: [140, 560], prodco: [140, 980], complex: [710, 980], summarecon: [400, 980], sawarna: [1180, 980] } },
+  gov: { W: 1240, H: 940, C: [520, 410], P: {
     kemendes: [880, 70], kiip: [880, 240], bandung: [880, 410], museum: [880, 580], polban: [880, 750],
     itb: [1130, 155], upi: [1130, 325], polri: [1130, 495], kotra: [1130, 665],
-    cita: [150, 410] } },
+    cita: [150, 410], itbfad: [150, 600], complex: [520, 760], summarecon: [150, 760] } },
   person: { W: 1240, H: 800, C: [620, 400], P: {
     ceo: [160, 80], groot: [160, 240], afi: [160, 400], reval: [160, 560], hyejin: [160, 720],
-    rayyan: [1080, 80], choi: [1080, 208], lee: [1080, 336], riza: [1080, 464], nano: [1080, 592], ahmad: [1080, 720] } }
+    rayyan: [1080, 80], choi: [1080, 208], lee: [1080, 336], riza: [1080, 464], nano: [1080, 592], ahmad: [1080, 720],
+    kimhh: [400, 240], hary: [400, 720] } },
+  strategy: { W: 1460, H: 900, C: [620, 170], P: {
+    ceo: [210, 90], kimhh: [210, 290], riza: [210, 490], hary: [210, 800],
+    dexter: [620, 440], prodco: [620, 650], itbfad: [620, 830],
+    complex: [990, 440], vidio: [990, 650],
+    itb: [1300, 150], kiip: [1300, 330], summarecon: [1300, 560], sawarna: [1300, 800] } }
 };
 function layoutFor(layer){
   var D = LAY[layer], v = visible(layer), pos = {};
@@ -634,7 +768,11 @@ function renderMobile(layer, selected){
     var r = relText(id);
     return '<button type="button" class="mnode' + (selected===id ? " sel" : "") + '" data-id="' + id + '" style="--gc:var(--' + f.group + ')"><span class="mt">' + esc(f.label) + '</span>' + (f.detail ? '<span class="md">' + esc(f.detail) + '</span>' : '') + (r ? '<span class="mr">' + r + '</span>' : '') + '</button>';
   }
-  if (layer === "all") {
+  if (layer === "strategy") {
+    out.push('<details class="mgroup" open style="--gc:var(--navy);--gl:#E8EEF3"><summary><span class="gt">신전략 계획서(안) 관련 주체</span><span class="gc">' + (v.ids.length - 1) + '</span></summary><div class="mlist">');
+    v.ids.filter(function(id){ return id !== "onnamu"; }).forEach(function(id){ out.push(btn(id)); });
+    out.push('</div></details>');
+  } else if (layer === "all") {
     GROUPS.forEach(function(g){
       var f = info(g.id);
       out.push('<details class="mgroup" open style="--gc:var(--' + g.group + ');--gl:var(--' + g.group + '-light)"><summary data-id="' + g.id + '"><span class="gt">' + esc(f.label) + '</span><span class="gc">' + esc(f.detail) + '</span><span class="chev">▶</span></summary><div class="mlist">');
